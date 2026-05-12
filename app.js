@@ -151,7 +151,9 @@
   function showAuth() {
     $("auth").hidden = false; $("dash").hidden = true; $("signout").hidden = true;
     $("who").textContent = "";
-    if (CFG.authExchangeUrl && CFG.oauthClientId) $("oauth-btn").hidden = false;
+    const oauthOk = !!(CFG.authExchangeUrl && CFG.oauthClientId);
+    $("oauth-btn").hidden = !oauthOk;
+    const hint = $("oauth-hint"); if (hint) hint.hidden = oauthOk;
     if (repo) $("repo").value = repo;
   }
   async function showDash() {
@@ -202,6 +204,9 @@
     u.searchParams.set("scope", "repo");
     u.searchParams.set("redirect_uri", location.origin + location.pathname);
     location.href = u.toString();
+  });
+  $("make-token-btn").addEventListener("click", () => {
+    window.open("https://github.com/settings/personal-access-tokens/new", "_blank", "noopener");
   });
 
   // --- boot ---

@@ -16,23 +16,35 @@
 
   <main>
     <section id="auth">
-      <p>A read-only dashboard for your
-        <a href="https://github.com/ilanbm/kitthub" target="_blank" rel="noopener">kitthub</a>
-        virtual workers.</p>
-      <p>Paste a GitHub token with read access to your worker repo(s) —
-        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained</a>:
-        Contents&nbsp;read · Issues&nbsp;read · Pull&nbsp;requests&nbsp;read · Actions&nbsp;read · Metadata&nbsp;read.</p>
-      <form id="token-form">
-        <input id="token" type="password" placeholder="github_pat_… or ghp_…" autocomplete="off" spellcheck="false">
-        <input id="repo" type="text" placeholder="owner/worker-repo  (e.g. ilanbm/kitt1)">
-        <button type="submit">Open</button>
-      </form>
-      <p id="auth-error" class="error" hidden></p>
-      <button id="oauth-btn" hidden>Sign in with GitHub</button>
-      <p class="muted small">The token stays in this browser tab only (<code>sessionStorage</code>) and is sent
-        only to <code>api.github.com</code> — never to this site's host, never committed anywhere.
-        "Sign in with GitHub" appears once you deploy <code>auth/worker.js</code> and fill in
-        <code>config.js</code> (see <a href="https://github.com/ilanbm/kitt-console/blob/main/auth/README.md" target="_blank" rel="noopener">auth/README.md</a>).</p>
+      <h2>Connect to GitHub</h2>
+      <p>Reads your <a href="https://github.com/ilanbm/kitthub" target="_blank" rel="noopener">kitthub</a>
+        virtual workers via the GitHub API with a token you provide. The token stays in this browser
+        tab (<code>sessionStorage</code>) and is sent only to <code>api.github.com</code> — never to
+        this site's host, never committed anywhere.</p>
+      <ol class="connect">
+        <li>
+          <button id="make-token-btn" type="button">Create a token on GitHub ↗</button>
+          <div class="muted small">fine-grained · resource owner = your account · repository access = your worker repo(s) ·
+            permissions: Contents&nbsp;read · Issues&nbsp;read · Pull&nbsp;requests&nbsp;read · Actions&nbsp;read · Metadata&nbsp;read (read-only)</div>
+        </li>
+        <li>
+          <form id="token-form">
+            <input id="token" type="password" placeholder="paste the token here — github_pat_…" autocomplete="off" spellcheck="false">
+            <input id="repo" type="text" placeholder="owner/worker-repo  (e.g. ilanbm/kitt1)">
+            <button type="submit">Open dashboard</button>
+          </form>
+          <p id="auth-error" class="error" hidden></p>
+        </li>
+      </ol>
+      <p class="muted small" id="oauth-row">
+        Prefer a one-click <b>Sign in with GitHub</b> instead of pasting tokens?
+        <button id="oauth-btn" hidden>Sign in with GitHub</button>
+        <span id="oauth-hint">It needs a ~10-min one-time setup — register a GitHub OAuth App and deploy
+          <code>auth/worker.js</code> (the SPA can't hold the OAuth secret, and GitHub's token endpoint
+          isn't CORS-callable from a browser, so a tiny exchange Worker is required). Steps:
+          <a href="https://github.com/ilanbm/kitt-console/blob/main/auth/README.md" target="_blank" rel="noopener">auth/README.md</a>.
+          The dashboard can't do that setup for you — it's a browser auth + a secret.</span>
+      </p>
     </section>
 
     <section id="dash" hidden>

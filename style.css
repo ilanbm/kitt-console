@@ -54,3 +54,9 @@ details > summary { cursor: pointer; font-weight: 600; padding: .3rem 0; }
 .md h1, .md h2, .md h3 { border-bottom: 1px solid var(--line); padding-bottom: .2em; }
 .md pre { background: #161b22; padding: .8rem; border-radius: 6px; overflow: auto; }
 .md table td, .md table th { border: 1px solid var(--line); padding: .3rem .5rem; }
+ol.connect { padding-left: 1.2rem; }
+ol.connect > li { margin: .7rem 0; }
+ol.connect > li > div { margin-top: .3rem; }
+#make-token-btn { font-weight: 600; }
+#oauth-row { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+#oauth-btn { margin: 0 .3rem; }
