@@ -12,10 +12,11 @@ secret). The secret lives in the Worker, never in this repo.
    - **Homepage URL**: your console's URL (e.g. `https://<you>.github.io/kitt-console/`)
    - **Authorization callback URL**: the *same* console URL (the SPA reads `?code=` off it)
    - Create it → note the **Client ID**; generate a **Client Secret**.
-2. **Deploy `worker.js`** to Cloudflare Workers:
+2. **Deploy `worker.js`** to Cloudflare Workers — run these from this `auth/`
+   directory (the `wrangler.toml` here already points `main` at `worker.js`):
    ```
    npm i -g wrangler          # or: npx wrangler ...
-   wrangler init kitt-auth    # then replace src/index.js with worker.js
+   wrangler login             # one-time browser auth to Cloudflare
    wrangler secret put GITHUB_CLIENT_ID        # paste the Client ID
    wrangler secret put GITHUB_CLIENT_SECRET    # paste the Client Secret
    wrangler deploy

@@ -13,7 +13,9 @@ who loads the page sees an empty login screen.
 
 ## Use it
 
-1. Open `https://ilanbm.github.io/kitt-console/` (once Pages is enabled).
+1. Open `https://ilanbm.github.io/kitt-console/` (once Pages is enabled) — or
+   `…/kitt-console/?repo=owner/name` to jump straight to one worker (bookmark a URL
+   per worker; the dashboard rewrites the URL to the worker you're viewing).
 2. Paste a GitHub token with read access to your worker repo(s) —
    [fine-grained](https://github.com/settings/personal-access-tokens/new): Contents
    read · Issues read · Pull requests read · Actions read · Metadata read — and the

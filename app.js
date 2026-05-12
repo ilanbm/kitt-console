@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id);
 
   let token = SS.getItem("kc_token") || "";
-  let repo = SS.getItem("kc_repo") || CFG.defaultRepo || "";
+  let repo = new URLSearchParams(location.search).get("repo") || SS.getItem("kc_repo") || CFG.defaultRepo || "";
 
   // --- GitHub API ---
   async function gh(path, opts = {}) {
@@ -156,6 +156,8 @@
   }
   async function showDash() {
     $("auth").hidden = true; $("dash").hidden = false; $("signout").hidden = false;
+    // reflect the worker in the URL so it's bookmarkable: one URL per worker
+    history.replaceState({}, "", location.pathname + "?repo=" + encodeURIComponent(repo));
     $("repo-line").innerHTML = `repo: <code>${esc(repo)}</code>`;
     try { const me = await gh("/user"); $("who").textContent = "@" + me.login; } catch { $("who").textContent = ""; }
     selectTab(SS.getItem("kc_tab") || "overview");

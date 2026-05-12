@@ -1,0 +1,7 @@
+# Cloudflare Worker config for the kitt-console OAuth code→token exchange.
+# No secrets here. Set them separately, once, after the first deploy:
+#   wrangler secret put GITHUB_CLIENT_ID
+#   wrangler secret put GITHUB_CLIENT_SECRET
+name = "kitt-auth"
+main = "worker.js"
+compatibility_date = "2024-11-01"
