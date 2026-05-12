@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KITT Console</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>KITT&nbsp;Console</h1>
+    <span id="who" class="muted"></span>
+    <button id="signout" hidden>sign out</button>
+  </header>
+
+  <main>
+    <section id="auth">
+      <p>A read-only dashboard for your
+        <a href="https://github.com/ilanbm/kitthub" target="_blank" rel="noopener">kitthub</a>
+        virtual workers.</p>
+      <p>Paste a GitHub token with read access to your worker repo(s) —
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained</a>:
+        Contents&nbsp;read · Issues&nbsp;read · Pull&nbsp;requests&nbsp;read · Actions&nbsp;read · Metadata&nbsp;read.</p>
+      <form id="token-form">
+        <input id="token" type="password" placeholder="github_pat_… or ghp_…" autocomplete="off" spellcheck="false">
+        <input id="repo" type="text" placeholder="owner/worker-repo  (e.g. ilanbm/kitt1)">
+        <button type="submit">Open</button>
+      </form>
+      <p id="auth-error" class="error" hidden></p>
+      <button id="oauth-btn" hidden>Sign in with GitHub</button>
+      <p class="muted small">The token stays in this browser tab only (<code>sessionStorage</code>) and is sent
+        only to <code>api.github.com</code> — never to this site's host, never committed anywhere.
+        "Sign in with GitHub" appears once you deploy <code>auth/worker.js</code> and fill in
+        <code>config.js</code> (see <a href="https://github.com/ilanbm/kitt-console/blob/main/auth/README.md" target="_blank" rel="noopener">auth/README.md</a>).</p>
+    </section>
+
+    <section id="dash" hidden>
+      <nav id="tabs">
+        <button data-tab="overview" class="active">Overview</button>
+        <button data-tab="brain">Brain</button>
+        <button data-tab="conversations">Conversations</button>
+        <button data-tab="runs">Runs</button>
+        <button data-tab="prs">PRs</button>
+      </nav>
+      <div id="repo-line" class="muted small"></div>
+      <div id="panel"></div>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    read-only · static page, no backend (except the optional OAuth exchange) ·
+    <a href="https://github.com/ilanbm/kitt-console" target="_blank" rel="noopener">source</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
